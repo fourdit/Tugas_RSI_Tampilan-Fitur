@@ -1,0 +1,450 @@
+/**
+ * ZENERGY - Main Stylesheet
+ * Custom styling untuk aplikasi catatan listrik
+ */
+
+:root {
+    --orange: #fd7e14;
+    --blue: #007bff;
+    --red: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* ========== HEADER ========== */
+.header {
+    background: white;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 73px;
+    width: 250px;
+    height: calc(100vh - 73px);
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    padding: 1.5rem 0;
+}
+
+.sidebar-item {
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: #666;
+    text-decoration: none;
+}
+
+.sidebar-item:hover {
+    background: #f8f9fa;
+    color: #333;
+}
+
+.sidebar-item.active {
+    background: #fff4ed;
+    color: var(--orange);
+    border-left: 3px solid var(--orange);
+}
+
+.sidebar-item i {
+    font-size: 1.2rem;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+    margin-left: 250px;
+    padding: 2rem;
+    min-height: calc(100vh - 73px);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+/* ========== BUTTONS ========== */
+.btn-create {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-create:hover {
+    background: #0056b3;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 1rem;
+    color: #333;
+}
+
+.btn-simpan {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-simpan:hover {
+    background: #0056b3;
+}
+
+.btn-add-alat {
+    background: var(--orange);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 0.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    transition: background 0.2s;
+}
+
+.btn-add-alat:hover {
+    background: #e66d0f;
+}
+
+/* ========== FILTER SECTION ========== */
+.filter-section {
+    background: var(--orange);
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.month-nav button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: opacity 0.2s;
+}
+
+.month-nav button:hover {
+    opacity: 0.8;
+}
+
+/* ========== TABS ========== */
+.tabs {
+    display: flex;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tab {
+    padding: 1rem 2rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab:hover {
+    background: #f8f9fa;
+}
+
+.tab.active {
+    border-bottom-color: var(--orange);
+    color: var(--orange);
+    font-weight: 500;
+}
+
+/* ========== TOTAL BIAYA ========== */
+.total-biaya {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+}
+
+.total-biaya-label {
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.total-biaya-value {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--red);
+}
+
+/* ========== CATATAN CARD ========== */
+.catatan-card {
+    background: white;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.catatan-header {
+    background: #f8f9fa;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.catatan-date {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.date-box {
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+.date-num {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.date-day {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.catatan-info {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9rem;
+}
+
+.daily-total {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ========== ALAT TABLE ========== */
+.alat-table {
+    width: 100%;
+}
+
+.alat-table td {
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.alat-table tr:last-child td {
+    border-bottom: none;
+}
+
+.alat-name {
+    font-weight: 500;
+}
+
+.alat-specs {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.alat-biaya {
+    text-align: right;
+    font-weight: 500;
+}
+
+/* ========== FORM ========== */
+.form-container {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+/* ========== ALAT BOX ========== */
+.alat-box {
+    background: var(--orange);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    color: white;
+    position: relative;
+}
+
+.btn-remove-alat {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: background 0.2s;
+}
+
+.btn-remove-alat:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.alat-box-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.alat-box label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.alat-box input {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 0.375rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .alat-box-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .catatan-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .catatan-info {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
